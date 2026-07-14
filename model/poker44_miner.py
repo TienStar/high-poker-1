@@ -83,7 +83,7 @@ def _repo_commit() -> str:
 
 
 class MLMiner(BaseMinerNeuron):
-    """high-poker-1: dart-stack4 + monotone-xgb4 + pca48-mlp(64,32) (weighted-rank 45/30/25)."""
+    """high-poker-1: dispersion-lens + dart-stack4 + monotone-xgb4 + pca48-mlp(64,32) (weighted-rank 45/30/25)."""
 
     def __init__(self, config=None):
         super().__init__(config=config)
@@ -105,7 +105,7 @@ class MLMiner(BaseMinerNeuron):
             defaults={
                 "model_name": "high-poker-1",
                 "model_version": "3.1",
-                "framework": "dart-stack4 + monotone-xgb4 + pca48-mlp(64,32) (weighted-rank 45/30/25)",
+                "framework": "dispersion-lens + dart-stack4 + monotone-xgb4 + pca48-mlp(64,32) (weighted-rank 45/30/25)",
                 "license": "MIT",
                 "repo_url": repo_url,
                 "repo_commit": _repo_commit(),
@@ -113,6 +113,7 @@ class MLMiner(BaseMinerNeuron):
                 "artifact_filename": self.poker_model.artifact_name,
                 "model_card_url": model_card,
                 "notes": ("Weighted-rank trio built around a DART-boosted stack (LightGBM-DART/XGB/HistGB/ExtraTrees -> logistic meta, cv5), a 4-seed monotone XGBoost, and a 2-seed PCA(48)->MLP(64,32) member; trained with both pooled and subset size augmentation. "
+                          "Feature surface adds a dispersion lens: per-metric scale-free quantile spread and skew, so this miner reads how tightly behaviour concentrates rather than its level. "
                           f"Walk-forward: ap={meta.get('cv_ap', 0.0):.4f} "
                           f"reward={meta.get('cv_reward', 0.0):.4f} "
                           f"over {meta.get('n_dates', 0)} benchmark dates. "

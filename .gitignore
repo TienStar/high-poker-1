@@ -29,3 +29,20 @@ train_data/
 catboost_info/
 __pycache__/
 *.pyc
+
+# Know-how: training recipe and deploy automation.
+# These files' own docstrings declare "LOCAL ONLY - gitignored"; the previous
+# rules only covered training/, so model/*.py trainers leaked. They are NOT in
+# the manifest's implementation_files, so withholding them does not affect
+# verification of the serving path.
+model/train_hg.py
+model/autopilot.py
+model/evaluate.py
+model/dataset.py
+model/reward_fn.py
+scripts/train_stacked_v2.sh
+
+# Prose / descriptions: core tech is not narrated in the public repo.
+README.md
+docs/
+*.md
